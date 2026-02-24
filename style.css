@@ -1,0 +1,207 @@
+
+body { 
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8; 
+    }
+h1{
+  margin: 0 0 14px 0;
+  color: #2c3e50;
+}
+h3 { 
+    margin-top: 20px; 
+}
+
+input, select, button { 
+    padding: 8px;
+    margin: 5px; 
+}
+button { 
+    background: #2c7be5; 
+    color: #fff; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: 6px; 
+}
+button:hover { background: #1a5fd0;}
+button.secondary { background: #6c757d; }
+button.secondary:hover { background: #5a6268; }
+button.danger { background: #dc3545; }
+button.danger:hover { background: #bb2d3b; }
+
+.card{
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+}
+.page{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 16px;
+}
+.row { 
+    display: flex; 
+    flex-wrap: wrap; 
+    align-items: center; 
+    gap: 6px; 
+}
+.muted { 
+    color: #666; 
+    font-size: 13px; 
+}
+ul { padding-left: 18px; }
+li { margin: 8px 0; }
+.pill { 
+    display:inline-block; 
+    padding: 2px 8px; 
+    border-radius: 999px; 
+    background: #eef3ff; 
+    color:#1a5fd0; 
+    font-size: 12px; 
+    margin-left: 6px; 
+}
+.divider { 
+    height: 1px;
+    background: #e6e9ef;
+    margin: 14px 0; 
+    }
+
+#timeline { 
+    margin-top: 10px; 
+    padding: 10px; 
+    background: #fff; 
+    border-radius: 10px; 
+}
+.tl-item {
+    padding: 10px; 
+    margin: 8px 0; 
+    border-left: 5px solid #2c7be5; 
+    background: #f7f9fc; 
+    border-radius: 8px; 
+}
+.tl-time { 
+    font-weight: bold; 
+    margin-bottom: 4px; 
+}
+.tl-gap {
+    font-size: 12px;
+    color: #666; 
+    margin: 6px 0 6px 2px; 
+}
+
+.error { color: #b00020; }
+.success { color: #0a7a2f; }
+.loading{
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff3cd;
+  color: #664d03;
+  font-size: 14px;
+}
+
+.timeline-grid{
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.04);
+}
+.timeline-axis{
+  position: relative;
+  height: 720px; 
+}
+.timeline-axis .tick{
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #666;
+}
+.timeline-canvas{
+  position: relative;
+  height: 720px;
+  border-left: 2px solid #e6e9ef;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #ffffff 0px,
+      #ffffff 59px,
+      #f5f7fa 60px
+    );
+  border-radius: 10px;
+}
+.tl-block{
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  border-left: 4px solid #2c7be5;
+  background: #f0f6ff;
+  border-radius: 10px;
+  padding: 10px 10px;
+  overflow: hidden;
+}
+.tl-block .title{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tl-block.compact{
+  padding: 6px 8px;
+}
+.tl-block.compact .title{
+  display: none;
+}
+.tl-block.compact .time{
+  margin-bottom: 0;
+  font-size: 12px;
+}
+.tl-block .time{
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: #1a5fd0;
+}
+.tl-block .title{
+  font-size: 14px;
+  color: #1f2d3d;
+}
+.tl-empty{
+  color: #666;
+  font-size: 13px;
+  padding: 10px;
+}
+/* Kratki događaj kao marker (bez preklapanja) */
+.tl-marker{
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 0;
+  border-top: 3px solid #2c7be5;
+}
+
+.tl-marker .label{
+  position: absolute;
+  top: -10px;             /* label stoji iznad linije */
+  left: 10px;
+  background: #f0f6ff;
+  border: 1px solid #cfe1ff;
+  color: #1a5fd0;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  max-width: calc(100% - 20px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+@media (max-width: 600px){
+  .card{ padding: 14px; border-radius: 12px; }
+  .page{ padding: 18px 12px; }
+}

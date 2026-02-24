@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Smart Kalendar</title>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="page">
+  <h1>Smart Kalendar</h1>
+
+  <div class="card" id="authCard">
+    <h3>Prijava / Registracija</h3>
+    <div class="row">
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Lozinka (min 6)" />
+      <button id="btnRegister">Registracija</button>
+      <button id="btnLogin" class="secondary">Login</button>
+    </div>
+    <p class="muted">Napomena: email ne mora da bude “stvaran”, samo validnog formata (npr. test123@test.com).</p>
+    <p id="authMsg" class="muted"></p>
+  </div>
+
+  <div class="card" id="appCard" style="display:none;">
+
+    <div class="row" style="justify-content: space-between;">
+      <div><b>Korisnik:</b> <span id="userEmail" class="muted"></span></div>
+      <button id="btnLogout" class="secondary">Logout</button>
+    </div>
+    <div id="loading" class="loading" style="display:none;">Učitavanje...</div>
+    <div class="divider"></div>
+
+    <h3 id="formTitle">Dodaj obavezu</h3>
+    <div class="row">
+      <input id="title" placeholder="Naziv" />
+      <input type="date" id="date" />
+      <input type="time" id="startTime" />
+      <input type="time" id="endTime" />
+
+      <select id="durationMin" title="Trajanje (opciono)">
+        <option value="">Trajanje (opciono)</option>
+        <option value="30">30 min</option>
+        <option value="45">45 min</option>
+        <option value="60">60 min</option>
+        <option value="90">90 min</option>
+        <option value="120">120 min</option>
+      </select>
+
+      <button id="btnSave">Sačuvaj</button>
+      <button id="btnCancelEdit" class="secondary" style="display:none;">Otkaži izmenu</button>
+    </div>
+    <p id="formMsg" class="muted"></p>
+
+    <div class="divider"></div>
+
+    <h3>Moje obaveze</h3>
+    <div class="row">
+      <input type="date" id="filterDate" />
+      <button id="btnShowDay" class="secondary">Prikaži dan</button>
+      <button id="btnShowAll" class="secondary">Prikaži sve</button>
+      <span class="muted">Sortirano po datumu i vremenu</span>
+    </div>
+    <ul id="tasks"></ul>
+
+    <div class="divider"></div>
+
+    <h3>Pronađi slobodan termin</h3>
+    <div class="row">
+      <input type="date" id="searchDate" />
+      <select id="freeDuration" title="Trajanje slobodnog termina">
+        <option value="30">30 min</option>
+        <option value="60" selected>60 min</option>
+        <option value="90">90 min</option>
+        <option value="120">120 min</option>
+      </select>
+      <button id="btnFindFree">Pronađi</button>
+    </div>
+    <p id="result" class="muted"></p>
+
+    <div class="divider"></div>
+
+    <h3>Dnevni prikaz (timeline)</h3>
+    <div class="row">
+      <input type="date" id="timelineDate" />
+      <button id="btnTimeline" class="secondary">Prikaži timeline</button>
+    </div>
+    <div id="timelineGrid" class="timeline-grid">
+      <div id="timelineAxis" class="timeline-axis"></div>
+      <div id="timelineCanvas" class="timeline-canvas"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
